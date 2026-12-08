@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="What moves with the version beyond what the shared release moves"
+#MISE hide=true
+#USAGE arg "<version>" help="The new version"
+#USAGE arg "<current>" help="The version on main"
+set -euo pipefail
+version=$1
+mise run versions --set "$version"
+# The registry builds the grammar at this revision.
+rev=$(git rev-parse origin/main)
+sed -i.bak "s/^rev = \".*\"/rev = \"$rev\"/" extension.toml
+rm -f extension.toml.bak
+grep -q "^rev = \"$rev\"" extension.toml
