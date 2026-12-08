@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="The grammar as Zed builds it"
+#
+# The grammar as Zed builds it: the generated parser is what grammar.js makes,
+# the corpus passes, and every query the extension ships compiles against it.
+set -euo pipefail
+(cd grammar && tree-sitter generate && git diff --exit-code -- src)
+(cd grammar && tree-sitter test)
+(cd grammar && for query in ../languages/*/*.scm; do tree-sitter query "$query" ../vendor/askama-testing/templates/attr.html > /dev/null; done)

@@ -10,7 +10,7 @@ updates:
         update-types: ["minor", "patch"]
     ignore:
       # Pinned exactly to the release vendor/askama-testing comes from; a new
-      # askama release moves both (scripts/vendor-askama-testing.py).
+      # askama release moves both (mise-tasks/vendor-askama-testing).
       - dependency-name: askama_parser
 
   # Every action here is SHA-pinned, which is correct and also means they never

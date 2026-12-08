@@ -1,7 +1,7 @@
 //! Holds the grammar to askama's own parser over askama's test suite.
 //!
 //! The suite is vendored in `vendor/askama-testing` at the repository root by
-//! `scripts/vendor-askama-testing.py`. The inputs are its templates and every
+//! `mise-tasks/vendor-askama-testing`. The inputs are its templates and every
 //! `source = "…"` or `source = r#"…"#` literal in its tests, except those in an
 //! attribute that sets `syntax` (custom delimiters, which this grammar does not
 //! parse). Sources built from macro arguments (`source = $source`) are left out,

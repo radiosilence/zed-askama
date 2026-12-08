@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="The Zed extension as Zed's builder compiles it"
+#
+# The Zed extension as Zed's builder compiles it: the root package alone, for
+# wasm32-wasip2, in release. Its host build, lints and unit tests are in `check`.
+set -euo pipefail
+cargo clippy --locked --target wasm32-wasip2 -- -D warnings
+cargo build --locked --release --target wasm32-wasip2
