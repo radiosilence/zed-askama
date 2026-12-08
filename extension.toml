@@ -35,5 +35,5 @@ languages = ["Askama HTML", "Askama Markdown", "Askama Text", "HTML", "Rust"]
 # `rev` must name a pushed commit whose grammar/ matches grammar/ at HEAD.
 [grammars.askama]
 repository = "https://github.com/radiosilence/zed-askama"
-rev = "063dc844f4b4105a96f47836210f5f0d5d701d2e"
+rev = "bb3e40735edb407a975bd803df22cb9a0e37a10c"
 path = "grammar"
