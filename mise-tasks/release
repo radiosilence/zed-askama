@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
+#MISE description="Open a release pull request"
+#USAGE arg "<version>" help="patch, minor, major, or an exact X.Y.Z"
+#USAGE complete "version" run="printf '%s\\n' patch minor major"
+#USAGE flag "--no-push" help="Stop after the commit"
 # Prepare a release PR: branch from origin/main, set every version file to the
-# new version (scripts/versions.py), pin the extension's grammar to the
+# new version (mise-tasks/versions), pin the extension's grammar to the
 # origin/main commit the branch starts from, refresh both lockfiles' own
 # entries, turn the unreleased changelog fragments into the release, commit,
 # push and open the PR. Never creates or pushes a tag: merging the PR is what
 # releases (docs/releasing.md).
 #
-#   scripts/release.sh X.Y.Z|patch|minor|major [--no-push]
+#   mise run release X.Y.Z|patch|minor|major [--no-push]
 set -euo pipefail
 
 version=""
@@ -18,7 +22,7 @@ for arg in "$@"; do
     *) version="$arg" ;;
   esac
 done
-usage() { echo "usage: scripts/release.sh X.Y.Z|patch|minor|major [--no-push]" >&2; exit 2; }
+usage() { echo "usage: mise run release X.Y.Z|patch|minor|major [--no-push]" >&2; exit 2; }
 [ -n "$version" ] || usage
 
 cd "$(git rev-parse --show-toplevel)"
@@ -69,7 +73,7 @@ fi
 
 git switch -c "$branch" origin/main --no-track
 
-python3 scripts/versions.py --set "$version"
+mise-tasks/versions --set "$version"
 
 # Zed builds the grammar from the commit `rev` names, which must be pushed and
 # hold this release's grammar/src. origin/main is both: the release branch
@@ -82,7 +86,7 @@ grep -q "^rev = \"$rev\"" extension.toml
 # Only the workspace's own entries change in the lockfile.
 cargo update --workspace
 
-python3 scripts/changelog.py --release "$version"
+mise-tasks/changelog/_default --release "$version"
 
 git add -A
 git commit -q -m "release: $tag"

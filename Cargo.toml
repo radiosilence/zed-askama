@@ -32,7 +32,7 @@ publish = false
 
 [workspace.dependencies]
 # The grammar's differential test holds it to askama's parser at the release
-# vendor/askama-testing comes from; scripts/vendor-askama-testing.py names it.
+# vendor/askama-testing comes from; mise-tasks/vendor-askama-testing names it.
 askama_parser = { version = "=0.16.1", default-features = false, features = ["config"] }
 
 [workspace.lints.rust]

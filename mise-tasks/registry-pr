@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+#MISE description="Open the version bump for the askama extension on zed-industries/extensions,"
+#MISE hide=true
 # Open the version bump for the askama extension on zed-industries/extensions,
 # as a draft, from a fork in the token's account: the submodule
 # extensions/askama moved to the release commit and its `version` in
@@ -8,7 +10,7 @@
 # Safe to re-run: a branch already pushed is replaced, and an open pull
 # request from it is left as it is.
 #
-#   GH_TOKEN=<token> scripts/registry-pr.sh X.Y.Z <commit>
+#   GH_TOKEN=<token> mise-tasks/registry-pr X.Y.Z <commit>
 #
 # GH_TOKEN needs `repo` (or `public_repo`) scope on the account that holds the
 # fork; the fork is created if it does not exist. The first submission, which
@@ -16,7 +18,7 @@
 # (docs/releasing.md): this script refuses a registry without them.
 set -euo pipefail
 
-usage() { echo "usage: scripts/registry-pr.sh X.Y.Z <commit>" >&2; exit 2; }
+usage() { echo "usage: mise-tasks/registry-pr X.Y.Z <commit>" >&2; exit 2; }
 [ $# -eq 2 ] || usage
 version=$1 commit=$2
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || usage
