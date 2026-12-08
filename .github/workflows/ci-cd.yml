@@ -155,7 +155,7 @@ jobs:
             touches '^src/|^grammar/|^vendor/|^Cargo\.(toml|lock)$|^\.cargo/|^\.github/' || rust=false
             # The grammar, the Zed extension's queries over it, and the
             # askama test suite the grammar is held to.
-            touches '^grammar/|^languages/|^extension\.toml$|^vendor/askama-testing/|^scripts/vendor-askama-testing\.py$|^mise\.toml$|^\.github/' || grammar=false
+            touches '^grammar/|^languages/|^extension\.toml$|^vendor/askama-testing/|^mise-tasks/vendor-askama-testing$|^mise\.toml$|^\.github/' || grammar=false
             # The extension's Rust code, built as Zed builds it.
             touches '^src/|^languages/|^snippets/|^extension\.toml$|^Cargo\.(toml|lock)$|^\.github/' || extension=false
             touches '^\.github/(workflows|actions)/' || workflows=false
