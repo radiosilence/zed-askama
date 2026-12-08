@@ -144,6 +144,10 @@ jobs:
               ;;
           esac
           touches() { [ "$(grep -E "$1" <<< "$files" | grep -cvE '\.md$')" -gt 0 ]; }
+          # A workflow change counts for every job on main, and on a pull request
+          # only for the workflow lint: a full run for every CI edit buys nothing
+          # main's own run does not catch.
+          github='|^\.github/'; [ "${{ github.event_name }}" != pull_request ] || github=
           if [ "$release" = true ]; then
             echo "a release -- running everything"
           elif { [ "$EVENT" = push ] || [ "$EVENT" = pull_request ]; } && [ -n "$base" ] && files=$(git diff --name-only "$base" HEAD); then
@@ -152,18 +156,18 @@ jobs:
             # Anything cargo compiles or that decides how: the extension, and
             # the grammar's crate, whose differential test reads askama's
             # vendored test suite.
-            touches '^src/|^grammar/|^vendor/|^Cargo\.(toml|lock)$|^\.cargo/|^\.github/' || rust=false
+            touches '^src/|^grammar/|^vendor/|^Cargo\.(toml|lock)$|^\.cargo/'"$github" || rust=false
             # The grammar, the Zed extension's queries over it, and the
             # askama test suite the grammar is held to.
-            touches '^grammar/|^languages/|^extension\.toml$|^vendor/askama-testing/|^mise-tasks/vendor-askama-testing$|^mise\.toml$|^\.github/' || grammar=false
+            touches '^grammar/|^languages/|^extension\.toml$|^vendor/askama-testing/|^mise-tasks/vendor-askama-testing$|^mise\.toml$'"$github" || grammar=false
             # The extension's Rust code, built as Zed builds it.
-            touches '^src/|^languages/|^snippets/|^extension\.toml$|^Cargo\.(toml|lock)$|^\.github/' || extension=false
+            touches '^src/|^languages/|^snippets/|^extension\.toml$|^Cargo\.(toml|lock)$'"$github" || extension=false
             touches '^\.github/(workflows|actions)/' || workflows=false
             # A new advisory can land on any day against an unchanged
             # lockfile, so main audits every push; a pull request only when it
             # changes what is resolved or how the audit reads it.
             if [ "$EVENT" = "pull_request" ]; then
-              touches '^Cargo\.lock$|Cargo\.toml$|^\.cargo/|^\.github/' || deps=false
+              touches '^Cargo\.lock$|Cargo\.toml$|^\.cargo/'"$github" || deps=false
             fi
             [ "$(grep -cE '^changelog\.d/|^CHANGELOG\.md$|^scripts/(test_)?changelog\.py$|^\.github/' <<< "$files")" -gt 0 ] || changelog=false
           fi
