@@ -1,0 +1,1 @@
+- **Pull requests skip the audit and builds.** Pull requests run formatting, lint and tests; the security audit and the release build of the extension run on `main`.
