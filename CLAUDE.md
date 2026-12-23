@@ -28,7 +28,7 @@ One workflow, `.github/workflows/ci-cd.yml`, ending in `Checks`, the only requir
 ## Check
 
 - `mise run check`: everything CI checks but the advisory audit.
-- `mise run fast`: the checks that take seconds, which lefthook runs before a push.
+- `mise run fast`: the checks that take seconds, which the hooks in `hk.pkl` also make before a push.
 
 ## Invariants
 
