@@ -34,7 +34,7 @@ Templates named `*.html`, as most are, cannot be told apart from plain HTML by t
 
 Without it, a template still gets completion, hover, definitions, references, renames, errors and formatting, since the language server also attaches to HTML files; only the template-aware highlighting, brackets and outline need the file to open as Askama HTML.
 
-The extension downloads the newest askama-analyzer release and keeps it up to date. To run your own build instead, set `lsp.askama-analyzer.binary.path` in Zed's settings.
+The extension downloads the newest askama-analyzer release and keeps it up to date. A copy on `PATH` is not used, because nothing would keep it current. To run your own build instead, set `lsp.askama-analyzer.binary.path` in Zed's settings.
 
 ## How it is put together
 

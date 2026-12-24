@@ -1,0 +1,1 @@
+- **The extension runs its own askama-analyzer, not one on `PATH`.** A copy on `PATH` took precedence over the downloaded release and was never updated, so an old one left newer kinds of template without completion, hover or errors, and nothing said why. `lsp.askama-analyzer.binary.path` still names a build to run instead. rust-analyzer is still taken from `PATH` first.

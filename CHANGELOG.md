@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.4
+
+### Changed
+
+- **The extension runs its own askama-analyzer, not one on `PATH`.** A copy on `PATH` took precedence over the downloaded release and was never updated, so an old one left newer kinds of template without completion, hover or errors, and nothing said why. `lsp.askama-analyzer.binary.path` still names a build to run instead. rust-analyzer is still taken from `PATH` first.
+
+### Internal
+
+- **Shared release tasks.** `changelog`, `release` and a new `unreleased` (what is waiting to be released; exit 1 when nothing is) come from radiosilence/repo-tools at a pinned commit, in place of copies that had drifted.
+- **Shared tasks from repo-tools' main.** `changelog`, `unreleased`, `release`, `fmt`, `audit` and `setup:hooks` come from radiosilence/repo-tools as a whole directory, so new shared tasks arrive without a change here; a task of the same name here still wins.
+- **Dependencies are updated.** Every crate moves to its newest compatible release that is at least three days old.
+- **Pull requests skip the audit and builds.** Pull requests run formatting, lint and tests; the security audit and the release build of the extension run on `main`.
+- **Git hooks shared from repo-tools.** `hk.pkl` replaces `lefthook.yml` and amends the hooks every Rust repository uses, so a fix to them reaches this one without a pull request. Commits now set unstaged changes aside while formatting, and check staged workflows and scripts with actionlint and shellcheck. Run `mise run setup:hooks` to install them.
+
 ## 0.1.3
 
 ### Internal
