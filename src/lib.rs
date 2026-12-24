@@ -6,10 +6,13 @@
 //! through. Zed talks to the server directly once it has started, so nothing
 //! here sits between them.
 //!
-//! Both binaries are found the same way: the path the user configured, then
-//! one on the worktree's `PATH`, then the latest GitHub release, downloaded
-//! into the extension's work directory. A failed check for a release falls back
-//! to the newest copy already downloaded, so the server starts offline.
+//! A path the user configured wins for both. Without one, the server is the
+//! latest GitHub release, downloaded into the extension's work directory: a copy
+//! on `PATH` is passed over, since nothing keeps it current and an old server
+//! fails silently on templates it does not know. rust-analyzer is taken from the
+//! worktree's `PATH` first, where it matches the project's toolchain, then
+//! downloaded the same way. A failed check for a release falls back to the
+//! newest copy already downloaded, so the server starts offline.
 
 use std::cmp::Ordering;
 use std::collections::HashMap;
@@ -387,7 +390,7 @@ impl zed::Extension for AskamaExtension {
             Some(binary) => (binary.path, binary.arguments, binary.env),
             None => (None, None, None),
         };
-        let command = match path.or_else(|| worktree.which(SERVER)) {
+        let command = match path {
             Some(command) => command,
             None => match self.downloaded_server(server) {
                 Ok(command) => command,
