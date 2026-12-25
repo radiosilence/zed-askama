@@ -1,0 +1,1 @@
+- **The README shows the extension at work.** Screenshots cover highlighting, completion, hover and a type error in a template.

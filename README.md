@@ -2,6 +2,16 @@
 
 [Askama](https://askama.rs) support for [Zed](https://zed.dev): highlighting and structure from a tree-sitter grammar, and completion, hover, go to definition, references, renames, errors and formatting inside templates from [askama-analyzer](https://github.com/radiosilence/askama-analyzer), which asks the rust-analyzer you already run.
 
+| Opened as HTML | Opened as Askama HTML |
+| --- | --- |
+| ![A template in Zed, its tags and expressions in the colour of text](docs/html.png) | ![The same template with askama's tags and expressions highlighted](docs/askama-html.png) |
+
+| Completion | Hover |
+| --- | --- |
+| ![The fields and methods of a Rust struct offered in an expression](docs/completion.png) | ![A method's signature and doc comment over a call in a template](docs/hover.png) |
+
+![A misspelt field marked in the template with rust-analyzer's error](docs/error.png)
+
 ## Why
 
 Askama compiles a template into Rust inside `#[derive(Template)]`. rust-analyzer analyses that expansion but cannot map it back to the template, so a broken template shows up as one error on the struct, and the template itself gets no completion or navigation. askama-analyzer runs askama's own code generator, keeps the template position of every token it generates, and asks rust-analyzer about the result, so its answers are the compiler's. This repository is what Zed needs around it: the grammar, and the extension that downloads the server and hands it your rust-analyzer settings.
