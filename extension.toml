@@ -1,7 +1,7 @@
 id = "askama"
 name = "Askama"
 description = "Askama template support: highlighting, brackets, indentation, outline and snippets."
-version = "0.1.6"
+version = "0.1.7"
 schema_version = 1
 authors = ["James Cleveland <jc@blit.cc>"]
 repository = "https://github.com/radiosilence/zed-askama"
@@ -35,5 +35,5 @@ languages = ["Askama HTML", "Askama Markdown", "Askama Text", "HTML", "Rust"]
 # `rev` must name a pushed commit whose grammar/ matches grammar/ at HEAD.
 [grammars.askama]
 repository = "https://github.com/radiosilence/zed-askama"
-rev = "be460bed7212cfa177cc39e92429dfd7cb31da49"
+rev = "b681b3424e16ecec51c358ac41310e7cbcf8004b"
 path = "grammar"
